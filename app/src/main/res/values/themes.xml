@@ -1,9 +1,41 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.PcManager" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+
+    <style name="Base.Theme.PcManager"
+        parent="Theme.Material3.Dark.NoActionBar">
+
+        <item name="colorPrimary">
+            @color/pcmanager_primary
+        </item>
+
+        <item name="colorOnPrimary">
+            @color/pcmanager_button_text
+        </item>
+
+        <item name="colorSurface">
+            @color/pcmanager_card
+        </item>
+
+        <item name="colorOnSurface">
+            @color/pcmanager_text
+        </item>
+
+        <item name="android:windowBackground">
+            @color/pcmanager_background
+        </item>
+
+        <item name="android:windowLightStatusBar">
+            false
+        </item>
+
+        <item name="android:windowLightNavigationBar">
+            false
+        </item>
+
     </style>
 
-    <style name="Theme.PcManager" parent="Base.Theme.PcManager" />
+    <style name="Theme.PcManager"
+        parent="Base.Theme.PcManager" />
+
 </resources>

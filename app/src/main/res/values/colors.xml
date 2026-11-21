@@ -1,5 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Colores principales -->
+    <color name="pcmanager_background">#0D1B2E</color>
+    <color name="pcmanager_primary">#7CCBF7</color>
+    <color name="pcmanager_card">#162840</color>
+    <color name="pcmanager_border">#3A5273</color>
+
+    <!-- Textos -->
+    <color name="pcmanager_text">#EAF1FA</color>
+    <color name="pcmanager_text_secondary">#A3B4CB</color>
+    <color name="pcmanager_button_text">#062238</color>
+
+    <!-- Presupuesto -->
+    <color name="pcmanager_total">#1D3350</color>
+    <color name="pcmanager_divider">#223756</color>
+
+    <!-- Estados -->
+    <color name="pcmanager_purchased">#9BDCFA</color>
+    <color name="pcmanager_purchased_background">#1B4A6E</color>
+
+    <color name="pcmanager_pending">#F3CF8E</color>
+    <color name="pcmanager_pending_background">#46391F</color>
+
+    <color name="pcmanager_delete">#F6A9A9</color>
+
 </resources>

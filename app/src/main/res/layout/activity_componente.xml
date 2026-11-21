@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/componenteRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pcmanager_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- ENCABEZADO -->
+
+        <ImageButton
+            android:id="@+id/btnVolverComponentes"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_back"
+            android:background="@drawable/button_outline"
+            android:contentDescription="@string/volver" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/componente_title"
+            android:textColor="@color/pcmanager_text"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="18dp"
+            android:text="@string/componente_subtitle"
+            android:textColor="@color/pcmanager_text_secondary"
+            android:textSize="13sp" />
+
+
+        <!-- TARJETA DEL FORMULARIO -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_pcmanager"
+            android:padding="16dp"
+            android:orientation="vertical">
+
+            <!-- IDENTIFICADOR -->
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <EditText
+                    android:id="@+id/etId"
+                    style="@style/PcField"
+                    android:inputType="text" />
+
+                <TextView
+                    style="@style/PcLabel"
+                    android:background="@color/pcmanager_card"
+                    android:text="@string/componente_id"
+                    android:labelFor="@id/etId" />
+
+            </FrameLayout>
+
+
+            <!-- NOMBRE -->
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <EditText
+                    android:id="@+id/etNombre"
+                    style="@style/PcField"
+                    android:inputType="text" />
+
+                <TextView
+                    style="@style/PcLabel"
+                    android:background="@color/pcmanager_card"
+                    android:text="@string/componente_nombre"
+                    android:labelFor="@id/etNombre" />
+
+            </FrameLayout>
+
+
+            <!-- CATEGORÍA -->
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <Spinner
+                    android:id="@+id/spCategoria"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="8dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:spinnerMode="dropdown" />
+
+                <TextView
+                    style="@style/PcLabel"
+                    android:background="@color/pcmanager_card"
+                    android:text="@string/componente_categoria"
+                    android:labelFor="@id/spCategoria" />
+
+            </FrameLayout>
+
+
+            <!-- MARCA -->
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <EditText
+                    android:id="@+id/etMarca"
+                    style="@style/PcField"
+                    android:inputType="text" />
+
+                <TextView
+                    style="@style/PcLabel"
+                    android:background="@color/pcmanager_card"
+                    android:text="@string/componente_marca"
+                    android:labelFor="@id/etMarca" />
+
+            </FrameLayout>
+
+
+            <!-- PRECIO -->
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <EditText
+                    android:id="@+id/etPrecio"
+                    style="@style/PcField"
+                    android:inputType="number" />
+
+                <TextView
+                    style="@style/PcLabel"
+                    android:background="@color/pcmanager_card"
+                    android:text="@string/componente_precio"
+                    android:labelFor="@id/etPrecio" />
+
+            </FrameLayout>
+
+
+            <!-- ESTADO -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/componente_estado"
+                android:textColor="@color/pcmanager_text_secondary"
+                android:textSize="13sp" />
+
+            <RadioGroup
+                android:id="@+id/rgEstado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:checkedButton="@id/rbPendiente">
+
+                <RadioButton
+                    android:id="@+id/rbComprado"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="@string/estado_comprado"
+                    android:textSize="13sp"
+                    android:textColor="@color/pcmanager_text"
+                    android:buttonTint="@color/pcmanager_primary" />
+
+                <RadioButton
+                    android:id="@+id/rbPendiente"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="@string/estado_pendiente"
+                    android:textSize="13sp"
+                    android:textColor="@color/pcmanager_text"
+                    android:buttonTint="@color/pcmanager_primary" />
+
+            </RadioGroup>
+
+        </LinearLayout>
+
+
+        <!-- GUARDAR -->
+
+        <Button
+            android:id="@+id/btnGuardar"
+            style="@style/PcButton"
+            android:layout_marginTop="18dp"
+            android:text="@string/button_guardar" />
+
+
+        <!-- BOTONES CRUD -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnBuscar"
+                style="@style/PcOutlineButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:textSize="12sp"
+                android:text="@string/button_buscar" />
+
+            <Button
+                android:id="@+id/btnActualizar"
+                style="@style/PcOutlineButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:textSize="12sp"
+                android:text="@string/button_actualizar" />
+
+            <Button
+                android:id="@+id/btnEliminar"
+                style="@style/PcOutlineButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:textSize="12sp"
+                android:textColor="@color/pcmanager_delete"
+                android:text="@string/button_eliminar" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

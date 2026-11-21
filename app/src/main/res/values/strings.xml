@@ -1,3 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+
 <resources>
-    <string name="app_name">PcManager</string>
+
+    <string name="app_name">PC Manager</string>
+
+    <!-- LOGIN -->
+
+    <string name="login_title">PC Manager</string>
+    <string name="login_subtitle">Organiza los componentes de tu computador</string>
+    <string name="login_email">Correo electrónico</string>
+    <string name="login_email_hint">tucorreo@ejemplo.cl</string>
+    <string name="login_password">Contraseña</string>
+    <string name="login_button">Iniciar sesión</string>
+    <string name="login_no_account">¿No tienes cuenta?</string>
+    <string name="login_register">Crear cuenta</string>
+    <string name="logo_description">Logotipo PC Manager</string>
+
+    <!-- REGISTRO -->
+
+    <string name="registro_title">Crear cuenta</string>
+    <string name="registro_subtitle">Regístrate para guardar tus componentes</string>
+    <string name="registro_confirmar">Confirmar contraseña</string>
+    <string name="registro_password_hint">Mínimo 8 caracteres</string>
+    <string name="registro_confirmar_hint">Repite tu contraseña</string>
+    <string name="registro_button">Registrarse</string>
+    <string name="registro_volver">Volver a iniciar sesión</string>
+    <string name="volver">Volver</string>
+
+    <!-- PANTALLA PRINCIPAL -->
+
+    <string name="main_title">PC Manager</string>
+    <string name="main_total">Valor total del computador</string>
+    <string name="main_currency">Pesos chilenos (CLP)</string>
+    <string name="main_registered">Registrados</string>
+    <string name="main_purchased">Comprados</string>
+    <string name="main_pending">Pendientes</string>
+    <string name="main_add">+ Agregar componente</string>
+    <string name="main_components">Mis componentes</string>
+    <string name="main_logout">Cerrar sesión</string>
+    <string name="main_empty">No hay componentes registrados</string>
+
+    <!-- DATOS DE DEMOSTRACIÓN -->
+
+    <string name="demo_total">$1.459.950</string>
+    <string name="demo_registered">5</string>
+    <string name="demo_purchased">3</string>
+    <string name="demo_pending">2</string>
+
+    <!-- GESTIÓN DE COMPONENTES -->
+
+    <string name="componente_title">Gestión de componentes</string>
+    <string name="componente_subtitle">Registra, busca y actualiza tu inventario</string>
+    <string name="componente_id">Identificador</string>
+    <string name="componente_nombre">Nombre del componente</string>
+    <string name="componente_categoria">Categoría</string>
+    <string name="componente_marca">Marca</string>
+    <string name="componente_precio">Precio (CLP)</string>
+    <string name="componente_estado">Estado</string>
+
+    <string name="estado_comprado">Comprado</string>
+    <string name="estado_pendiente">Pendiente</string>
+
+    <string name="button_guardar">Guardar</string>
+    <string name="button_buscar">Buscar</string>
+    <string name="button_actualizar">Actualizar</string>
+    <string name="button_eliminar">Eliminar</string>
+
+    <!-- MENSAJE TEMPORAL -->
+
+    <string name="mensaje_demo">Vista previa. Firebase aún no está conectado.</string>
+
+    <!-- CATEGORÍAS -->
+
+    <string-array name="categorias">
+        <item>Procesador</item>
+        <item>Tarjeta gráfica</item>
+        <item>Memoria RAM</item>
+        <item>Placa madre</item>
+        <item>SSD</item>
+        <item>Disco duro</item>
+        <item>Fuente de poder</item>
+        <item>Gabinete</item>
+        <item>Refrigeración</item>
+        <item>Otros</item>
+    </string-array>
+
 </resources>

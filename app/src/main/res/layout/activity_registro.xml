@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/registroRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pcmanager_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- VOLVER -->
+
+        <ImageButton
+            android:id="@+id/btnVolver"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/button_outline"
+            android:src="@drawable/ic_back"
+            android:contentDescription="@string/volver" />
+
+
+        <!-- TÍTULO -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:text="@string/registro_title"
+            android:textColor="@color/pcmanager_text"
+            android:textStyle="bold"
+            android:textSize="28sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"
+            android:text="@string/registro_subtitle"
+            android:textColor="@color/pcmanager_text_secondary"
+            android:textSize="14sp" />
+
+
+        <!-- CORREO -->
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <EditText
+                android:id="@+id/etCorreoRegistro"
+                style="@style/PcField"
+                android:inputType="textEmailAddress"
+                android:hint="@string/login_email_hint" />
+
+            <TextView
+                style="@style/PcLabel"
+                android:text="@string/login_email"
+                android:labelFor="@id/etCorreoRegistro" />
+
+        </FrameLayout>
+
+
+        <!-- CONTRASEÑA -->
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <EditText
+                android:id="@+id/etPasswordRegistro"
+                style="@style/PcField"
+                android:inputType="textPassword"
+                android:hint="@string/registro_password_hint" />
+
+            <TextView
+                style="@style/PcLabel"
+                android:text="@string/login_password"
+                android:labelFor="@id/etPasswordRegistro" />
+
+        </FrameLayout>
+
+
+        <!-- CONFIRMAR CONTRASEÑA -->
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <EditText
+                android:id="@+id/etConfirmarPassword"
+                style="@style/PcField"
+                android:inputType="textPassword"
+                android:hint="@string/registro_confirmar_hint" />
+
+            <TextView
+                style="@style/PcLabel"
+                android:text="@string/registro_confirmar"
+                android:labelFor="@id/etConfirmarPassword" />
+
+        </FrameLayout>
+
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="32dp" />
+
+
+        <!-- BOTONES -->
+
+        <Button
+            android:id="@+id/btnCrearCuenta"
+            style="@style/PcButton"
+            android:text="@string/registro_button" />
+
+        <Button
+            android:id="@+id/btnVolverLogin"
+            style="@style/PcOutlineButton"
+            android:layout_marginTop="8dp"
+            android:text="@string/registro_volver" />
+
+    </LinearLayout>
+
+</ScrollView>
