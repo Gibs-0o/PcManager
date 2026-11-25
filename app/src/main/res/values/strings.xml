@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <resources>
 
     <string name="app_name">PC Manager</string>
@@ -40,12 +39,10 @@
     <string name="main_logout">Cerrar sesión</string>
     <string name="main_empty">No hay componentes registrados</string>
 
-    <!-- DATOS DE DEMOSTRACIÓN -->
+    <!-- VALORES INICIALES -->
 
-    <string name="demo_total">$1.459.950</string>
-    <string name="demo_registered">5</string>
-    <string name="demo_purchased">3</string>
-    <string name="demo_pending">2</string>
+    <string name="total_inicial">$0</string>
+    <string name="cantidad_inicial">0</string>
 
     <!-- GESTIÓN DE COMPONENTES -->
 
@@ -65,10 +62,6 @@
     <string name="button_buscar">Buscar</string>
     <string name="button_actualizar">Actualizar</string>
     <string name="button_eliminar">Eliminar</string>
-
-    <!-- MENSAJE TEMPORAL -->
-
-    <string name="mensaje_demo">Vista previa. Firebase aún no está conectado.</string>
 
     <!-- CATEGORÍAS -->
 
