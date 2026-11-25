@@ -1,26 +1,36 @@
+
 package com.pm.pcmanager;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
+
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModelProvider;
 
+import com.google.firebase.auth.FirebaseAuth;
+
+import com.pm.pcmanager.model.Componente;
 import com.pm.pcmanager.ui.ComponenteActivity;
 import com.pm.pcmanager.ui.LoginActivity;
+import com.pm.pcmanager.viewmodel.MainViewModel;
 
 import java.text.NumberFormat;
+import java.util.ArrayList;
 import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
@@ -29,39 +39,37 @@ public class MainActivity extends AppCompatActivity {
     private ImageButton btnCerrarSesion;
     private ListView listaComponentes;
 
-    // Datos temporales para comprobar el diseño
+    private TextView txtTotal;
+    private TextView txtCantidad;
+    private TextView txtComprados;
+    private TextView txtPendientes;
 
-    private String[][] componentes = {
+    private View barraComprados;
+    private View barraPendientes;
+    private LinearLayout barraPresupuesto;
 
-            {"001", "AMD Ryzen 7 7700X", "Procesador",
-                    "AMD", "259990", "Comprado"},
+    private FirebaseAuth auth;
 
-            {"002", "GeForce RTX 4070", "Tarjeta gráfica",
-                    "NVIDIA", "689990", "Comprado"},
+    private MainViewModel viewModel;
 
-            {"003", "Vengeance DDR5 32 GB", "Memoria RAM",
-                    "Corsair", "159990", "Comprado"},
-
-            {"004", "MAG B650 Tomahawk", "Placa madre",
-                    "MSI", "229990", "Pendiente"},
-
-            {"005", "980 Pro NVMe 1 TB", "SSD",
-                    "Samsung", "119990", "Pendiente"}
-    };
-
-    private int[] iconos = {
-
-            R.drawable.ic_cpu,
-            R.drawable.ic_gpu,
-            R.drawable.ic_ram,
-            R.drawable.ic_motherboard,
-            R.drawable.ic_ssd
-    };
+    private ArrayList<Componente> componentes =
+            new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
         super.onCreate(savedInstanceState);
+
+        auth = FirebaseAuth.getInstance();
+
+        // Comprobar sesión
+
+        if (auth.getCurrentUser() == null) {
+
+            cerrarSesion();
+
+            return;
+        }
 
         EdgeToEdge.enable(this);
 
@@ -84,11 +92,91 @@ public class MainActivity extends AppCompatActivity {
                     return insets;
                 });
 
+        // ViewModel
+
+        viewModel = new ViewModelProvider(this)
+                .get(MainViewModel.class);
+
+        // Conectar elementos
+
         btnAgregar = findViewById(R.id.btnAgregar);
+
         btnCerrarSesion = findViewById(R.id.btnCerrarSesion);
+
         listaComponentes = findViewById(R.id.listaComponentes);
 
-        mostrarComponentes();
+        txtTotal = findViewById(R.id.txtTotal);
+        txtCantidad = findViewById(R.id.txtCantidad);
+        txtComprados = findViewById(R.id.txtComprados);
+        txtPendientes = findViewById(R.id.txtPendientes);
+
+        barraComprados = findViewById(R.id.barraComprados);
+        barraPendientes = findViewById(R.id.barraPendientes);
+        barraPresupuesto = findViewById(R.id.barraPresupuesto);
+
+        // Mostrar valores iniciales
+
+        actualizarResumen();
+
+        observarDatos();
+
+        configurarBotones();
+    }
+
+    // CARGAR DATOS AL ABRIR O REGRESAR
+
+    @Override
+    protected void onResume() {
+
+        super.onResume();
+
+        if (viewModel == null) {
+            return;
+        }
+
+        if (auth.getCurrentUser() == null) {
+
+            cerrarSesion();
+
+            return;
+        }
+
+        viewModel.listarComponentes();
+    }
+
+    // OBSERVAR DATOS
+
+    private void observarDatos() {
+
+        viewModel.getListaComponentes()
+                .observe(this, lista -> {
+
+                    componentes = lista;
+
+                    mostrarComponentes();
+
+                    actualizarResumen();
+                });
+
+        viewModel.getMensaje()
+                .observe(this, mensaje -> {
+
+                    if (mensaje != null) {
+
+                        Toast.makeText(
+                                this,
+                                mensaje,
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                        viewModel.limpiarMensaje();
+                    }
+                });
+    }
+
+    // CONFIGURAR BOTONES
+
+    private void configurarBotones() {
 
         btnAgregar.setOnClickListener(v -> abrirComponentes());
 
@@ -98,17 +186,15 @@ public class MainActivity extends AppCompatActivity {
                 (parent, view, position, id) -> {
 
                     abrirDetalle(position);
-
                 });
     }
 
-
-    // Mostrar los componentes de ejemplo
+    // MOSTRAR COMPONENTES
 
     private void mostrarComponentes() {
 
-        ArrayAdapter<String[]> adapter =
-                new ArrayAdapter<String[]>(
+        ArrayAdapter<Componente> adapter =
+                new ArrayAdapter<Componente>(
                         this,
                         R.layout.item_componente,
                         componentes
@@ -118,8 +204,7 @@ public class MainActivity extends AppCompatActivity {
                     public View getView(
                             int position,
                             View convertView,
-                            ViewGroup parent
-                    ) {
+                            ViewGroup parent) {
 
                         View fila = convertView;
 
@@ -147,30 +232,27 @@ public class MainActivity extends AppCompatActivity {
                         ImageView imagen =
                                 fila.findViewById(R.id.imgCategoria);
 
-                        String[] componente = componentes[position];
+                        Componente componente = getItem(position);
 
-                        nombre.setText(componente[1]);
+                        nombre.setText(componente.getNombre());
 
                         categoria.setText(
-                                componente[2] + " · " + componente[3]
+                                componente.getCategoria()
+                                        + " · "
+                                        + componente.getMarca()
                         );
-
-                        NumberFormat formato =
-                                NumberFormat.getIntegerInstance(
-                                        new Locale("es", "CL")
-                                );
 
                         precio.setText(
-                                "$" + formato.format(
-                                        Long.parseLong(componente[4])
-                                )
+                                formatearPrecio(componente.getPrecio())
                         );
 
-                        estado.setText(componente[5]);
+                        estado.setText(componente.getEstado());
 
-                        imagen.setImageResource(iconos[position]);
+                        imagen.setImageResource(
+                                obtenerIcono(componente.getCategoria())
+                        );
 
-                        if (componente[5].equals("Comprado")) {
+                        if ("Comprado".equals(componente.getEstado())) {
 
                             estado.setBackgroundResource(
                                     R.drawable.badge_comprado
@@ -198,8 +280,153 @@ public class MainActivity extends AppCompatActivity {
         listaComponentes.setAdapter(adapter);
     }
 
+    // CALCULAR PRESUPUESTO Y CONTADORES
 
-    // Abrir formulario vacío
+    private void actualizarResumen() {
+
+        long total = 0;
+
+        long totalComprado = 0;
+
+        long totalPendiente = 0;
+
+        int comprados = 0;
+
+        int pendientes = 0;
+
+        for (Componente componente : componentes) {
+
+            total = total + componente.getPrecio();
+
+            if ("Comprado".equals(componente.getEstado())) {
+
+                comprados++;
+
+                totalComprado =
+                        totalComprado + componente.getPrecio();
+
+            } else {
+
+                pendientes++;
+
+                totalPendiente =
+                        totalPendiente + componente.getPrecio();
+            }
+        }
+
+        txtTotal.setText(formatearPrecio(total));
+
+        txtCantidad.setText(
+                String.valueOf(componentes.size())
+        );
+
+        txtComprados.setText(
+                String.valueOf(comprados)
+        );
+
+        txtPendientes.setText(
+                String.valueOf(pendientes)
+        );
+
+        actualizarBarra(totalComprado, totalPendiente);
+    }
+
+    // ACTUALIZAR BARRA DE PRESUPUESTO
+
+    private void actualizarBarra(
+            long comprado, long pendiente) {
+
+        long total = comprado + pendiente;
+
+        if (total == 0) {
+
+            barraPresupuesto.setVisibility(View.INVISIBLE);
+
+            return;
+        }
+
+        barraPresupuesto.setVisibility(View.VISIBLE);
+
+        LinearLayout.LayoutParams parametrosComprados =
+                (LinearLayout.LayoutParams)
+                        barraComprados.getLayoutParams();
+
+        LinearLayout.LayoutParams parametrosPendientes =
+                (LinearLayout.LayoutParams)
+                        barraPendientes.getLayoutParams();
+
+        parametrosComprados.weight =
+                (float) comprado / total;
+
+        parametrosPendientes.weight =
+                (float) pendiente / total;
+
+        if (comprado > 0 && pendiente > 0) {
+
+            parametrosPendientes.setMarginStart(
+                    (int) (3 * getResources()
+                            .getDisplayMetrics().density)
+            );
+
+        } else {
+
+            parametrosPendientes.setMarginStart(0);
+        }
+
+        barraComprados.setLayoutParams(parametrosComprados);
+
+        barraPendientes.setLayoutParams(parametrosPendientes);
+    }
+
+    // FORMATEAR PRECIO EN PESOS CHILENOS
+
+    private String formatearPrecio(long precio) {
+
+        NumberFormat formato =
+                NumberFormat.getIntegerInstance(
+                        new Locale("es", "CL")
+                );
+
+        return "$" + formato.format(precio);
+    }
+
+    // OBTENER ICONO SEGÚN CATEGORÍA
+
+    private int obtenerIcono(String categoria) {
+
+        switch (categoria) {
+
+            case "Procesador":
+
+                return R.drawable.ic_cpu;
+
+            case "Tarjeta gráfica":
+
+                return R.drawable.ic_gpu;
+
+            case "Memoria RAM":
+
+                return R.drawable.ic_ram;
+
+            case "Placa madre":
+
+                return R.drawable.ic_motherboard;
+
+            case "SSD":
+
+                return R.drawable.ic_ssd;
+
+            case "Disco duro":
+
+                return R.drawable.ic_ssd;
+
+            default:
+
+                return R.drawable.ic_monitor;
+        }
+    }
+
+    // ABRIR FORMULARIO
 
     private void abrirComponentes() {
 
@@ -211,32 +438,28 @@ public class MainActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-
-    // Abrir un componente seleccionado
+    // ABRIR COMPONENTE SELECCIONADO
 
     private void abrirDetalle(int posicion) {
 
-        String[] componente = componentes[posicion];
+        Componente componente =
+                componentes.get(posicion);
 
         Intent intent = new Intent(
                 MainActivity.this,
                 ComponenteActivity.class
         );
 
-        intent.putExtra("id", componente[0]);
-        intent.putExtra("nombre", componente[1]);
-        intent.putExtra("categoria", componente[2]);
-        intent.putExtra("marca", componente[3]);
-        intent.putExtra("precio", componente[4]);
-        intent.putExtra("estado", componente[5]);
+        intent.putExtra("id", componente.getId());
 
         startActivity(intent);
     }
 
-
-    // Regresar al login
+    // CERRAR SESIÓN
 
     private void cerrarSesion() {
+
+        auth.signOut();
 
         Intent intent = new Intent(
                 MainActivity.this,
